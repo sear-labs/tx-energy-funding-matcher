@@ -159,6 +159,17 @@ def geography_plain(profile: dict, program: dict) -> str:
     return f"{counties}: the program's {_tier_words(tier)} ({rank + 1} of {len(tiers)} groups it lists){rural}"
 
 
+def page_sources(p: dict) -> list[tuple[str, str | None]]:
+    """The citations shown on the page: (text, url). A source's `cite` if it has one, else its `what`;
+    relayed sources are left off (they are second-hand, and what they support is listed as pending)."""
+    return [(s.get("cite") or s["what"], s.get("url")) for s in p["sources"] if not s.get("relay")]
+
+
+def _sources_html(p: dict) -> str:
+    e = html.escape
+    return "<br>".join(f"{e(t)} <a href='{e(u, quote=True)}'>link</a>" if u else e(t) for t, u in page_sources(p))
+
+
 def _shared(profile: dict, program: dict) -> str:
     return ", ".join(plain(t) for t in sorted(set(profile["topics"]) & set(program["topics"]))) or "none"
 
@@ -230,7 +241,7 @@ def write_html(path: Path, matches: list[Match], profiles: list[dict], programs:
                      f"<td>{e(plain_list(p['partner_types']))}</td><td>{e(r['pool'])}</td>"
                      f"<td>{e(r['constraints'])}</td>"
                      + (f"<td>{e(r['conflicts'])}</td>" if show_conflicts else "")
-                     + f"<td>{e(VERIFIED_PLAIN[p['verified']])}</td><td>{e(r['sources'])}</td></tr>")
+                     + f"<td>{e(VERIFIED_PLAIN[p['verified']])}</td><td>{_sources_html(p)}</td></tr>")
     parts.append("</table></body></html>\n")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(parts), encoding="utf-8")

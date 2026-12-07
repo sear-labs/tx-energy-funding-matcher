@@ -13,6 +13,8 @@ updates (new programs, corrected facts) are patch releases.
   a "Topics in common" column, a key to the verdicts and to what "some facts pending" means, and the
   pending facts listed at the top. Title "Texas energy funding matcher" (`--title` to change it).
   The CSVs keep the codes.
+- Sources on the page are citations: each source may carry `cite` (document, issuer, date) and `url`;
+  relayed sources stay off the page. The CSV keeps what was read and when in full.
 - A program marked `verified: partly` must say in `pending` which facts are not yet confirmed
   (what is pending, in plain words; how it was researched belongs in `sources`).
 - Ships the Texas energy watchlist: TEPRI Energy Innovation Fund, Texas Backup Power Package

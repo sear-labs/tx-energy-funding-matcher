@@ -13,6 +13,8 @@
 #   verified       yes | partly | no, against the SPONSOR's own documents. Second-hand facts start at "no".
 #   pending        required when verified is partly: which facts are not yet confirmed (shown on the page).
 #   sources        every entry needs at least one {what, date}; mark second-hand ones relay: true.
+#                  `what` and `date` record what was read and when (kept in the CSV). The page shows
+#                  `cite` (document, issuer, date) and `url` if given, else `what`; relays stay off the page.
 
 programs:
 
@@ -99,10 +101,14 @@ programs:
     sources:
       - what: Adopted rule 16 TAC 25.513, Texas Register TRD-202601961 (filed 2026-05-07, effective 2026-05-27, published 2026-05-22), sos.texas.gov
         date: 2026-12-07
+        cite: 16 TAC 25.513 (Texas Administrative Code), adopted rule, Texas Register TRD-202601961, effective 2026-05-27
       - what: txenergyfund.texas.gov/TBPP (no application window shown)
         date: 2026-12-07
+        cite: Public Utility Commission of Texas, Texas Energy Fund, Texas Backup Power Package Program page
+        url: https://txenergyfund.texas.gov/TBPP
       - what: $1.8B program size from secondary sources only (Canary Media, UH, NCTCOG slides)
         date: 2026-12-07
+        relay: true
     notes: >-
       Rule text verified; status and program size only partly. Vendors do not apply: the PUCT runs a
       competitive solicitation, keeps an approved vendor list and assigns a vendor after eligibility is
@@ -141,8 +147,12 @@ programs:
     sources:
       - what: SECO IRA page (updated 2026-11-30), comptroller.texas.gov/programs/seco/funding/ira/
         date: 2026-12-07
+        cite: Texas Comptroller, State Energy Conservation Office, Inflation Reduction Act home energy rebates page, updated 2026-11-30
+        url: https://comptroller.texas.gov/programs/seco/funding/ira/
       - what: SECO IRA FAQ (undated), comptroller.texas.gov/programs/seco/funding/ira/faq.php; DOE allocations announcement 2022-11-02
         date: 2026-12-07
+        cite: Texas Comptroller, State Energy Conservation Office, home energy rebates FAQ (undated); U.S. Department of Energy, state allocations announcement, 2022-11-02
+        url: https://comptroller.texas.gov/programs/seco/funding/ira/faq.php
       - what: Correction that the $14,000 / $8,000 caps are the Inflation Reduction Act's federal maximums, from a colleague's review of search results
         relay: true
         date: 2026-12-07
@@ -180,11 +190,13 @@ programs:
     sources:
       - what: 16 TAC 25.181 via the Cornell LII mirror (last amended 2019-04-04; may be out of date)
         date: 2026-12-07
+        cite: 16 TAC 25.181 (Texas Administrative Code), as amended 2019-04-04
       - what: Justia compilation of 16 TAC 25.181, current through 50 TexReg No. 13 (2025-03-28), showing the 2019-04-04 amendment as the latest; regulations.justia.com/states/texas/title-16/part-2/chapter-25/subchapter-h/division-2/section-25-181 (seen in a search result, not opened)
         date: 2026-12-07
         relay: true
       - what: Oncor 2026 Hard-to-Reach SOP manual (2026-01-14) and Commercial SOP kickoff deck (2026-01-15), from search snippets; oncor.com timed out
         date: 2026-12-07
+        relay: true
     notes: Nobody "leads" a grant here; participation is as a registered service provider, so matches show as "can partner".
 
   - id: usda-reap-eareda
@@ -221,8 +233,10 @@ programs:
     sources:
       - what: USDA final rule with comment, Federal Register 2026-20178 (published 2026-10-01, effective 2026-10-16); rescission FR 2026-07332
         date: 2026-12-07
+        cite: USDA Rural Development, final rule with comment, Federal Register 2026-20178, published 2026-10-01, effective 2026-10-16; rescission notice, Federal Register 2026-07332
       - what: USDA FAQ 2026-03-31 on 2026 EA/REDA funding (search snippet only; file returned 403)
         date: 2026-12-07
+        relay: true
     notes: >-
       Rules verified; funding schedule only partly. The main REAP grants and loan guarantees go to
       agricultural producers and rural small businesses (grant at most 25% of cost; $500k renewable,

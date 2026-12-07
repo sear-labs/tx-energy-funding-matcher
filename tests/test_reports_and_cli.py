@@ -12,7 +12,7 @@ from helpers import TODAY, profile, program
 
 from tx_energy_funding_matcher import load_watchlist, match_all, program_row, watchlist_path, write_html
 from tx_energy_funding_matcher.cli import main
-from tx_energy_funding_matcher.report import geography_text
+from tx_energy_funding_matcher.report import geography_text, page_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,6 +45,38 @@ def test_pending_notes_state_what_is_pending_not_how_it_was_researched():
         text = (p.get("pending") or "").lower()
         for word in ("snippet", "search", "mirror", "did not load", "reportedly", "secondary source"):
             assert word not in text, (p["id"], word)
+
+
+def test_page_sources_are_citations_not_access_notes():
+    """The page cites documents; how we reached them stays in the data and the CSV."""
+    for p in load_watchlist():
+        shown = page_sources(p)
+        assert shown, f"{p['id']}: no source the page can cite"
+        for text, url in shown:
+            low = text.lower()
+            for word in ("snippet", "search result", "mirror", "timed out", "403", "secondary source", "not opened",
+                         "no application window"):
+                assert word not in low, (p["id"], word, text)
+            assert url is None or url.startswith("https://"), (p["id"], url)
+
+
+def test_relayed_sources_stay_off_the_page_but_in_the_csv():
+    prog = program(verified="partly", pending="dates",
+                   sources=[{"what": "RFP", "date": "2026-01-01", "cite": "Sponsor, RFP, 2026",
+                             "url": "https://example.org/rfp"},
+                            {"what": "heard at a conference", "date": "2026-01-02", "relay": True}])
+    assert page_sources(prog) == [("Sponsor, RFP, 2026", "https://example.org/rfp")]
+    assert "heard at a conference" in program_row(prog)["sources"]
+
+
+@pytest.mark.parametrize("src, msg", [
+    ({"what": "RFP", "date": "2026-01-01", "cite": ""}, "cite must be"),
+    ({"what": "RFP", "date": "2026-01-01", "url": "example.org"}, "url must start"),
+])
+def test_source_cite_and_url_guards(src, msg):
+    from tx_energy_funding_matcher import DataError
+    with pytest.raises(DataError, match=msg):
+        program(sources=[src])
 
 
 def test_known_domain_case_tepri_tier_and_research_exclusion():
