@@ -13,6 +13,7 @@ updates (new programs, corrected facts) are patch releases.
   a "Topics in common" column, a key to the verdicts and to what "some facts pending" means, and the
   pending facts listed at the top. Title "Texas energy funding matcher" (`--title` to change it).
   The CSVs keep the codes.
-- A program marked `verified: partly` must say in `pending` which facts are not yet confirmed.
+- A program marked `verified: partly` must say in `pending` which facts are not yet confirmed
+  (what is pending, in plain words; how it was researched belongs in `sources`).
 - Ships the Texas energy watchlist: TEPRI Energy Innovation Fund, Texas Backup Power Package
   Program, HOMES/HEAR rebates, utility efficiency programs under 16 TAC 25.181, USDA REAP EA/REDA.

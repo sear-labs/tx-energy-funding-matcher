@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import html
 import importlib.util
 import re
 from pathlib import Path
@@ -36,6 +37,14 @@ def test_watchlist_holds_facts_only():
     text = watchlist_path().read_text(encoding="utf-8")
     for phrase in ("UTA", "venture", "Advisory Council (2021", "Erick"):  # not "Jones": Jones County is in TEPRI's list
         assert phrase not in text, phrase
+
+
+def test_pending_notes_state_what_is_pending_not_how_it_was_researched():
+    """Visitors read these notes on the public page: process belongs in sources, not here."""
+    for p in load_watchlist():
+        text = (p.get("pending") or "").lower()
+        for word in ("snippet", "search", "mirror", "did not load", "reportedly", "secondary source"):
+            assert word not in text, (p["id"], word)
 
 
 def test_known_domain_case_tepri_tier_and_research_exclusion():
@@ -185,7 +194,7 @@ def test_example_page_speaks_plain_words():
         assert code not in page, code
     for p in load_watchlist():
         if p["verified"] == "partly":
-            assert p["pending"].split(" (")[0][:30] in page, p["id"]
+            assert html.escape(p["pending"].split(" (")[0][:30]) in page, p["id"]
 
 
 def test_custom_title_and_next_action_column_when_present(tmp_path):

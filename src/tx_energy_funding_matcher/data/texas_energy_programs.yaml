@@ -95,7 +95,7 @@ programs:
       Third parties may help facilities prepare applications.
     verified: partly
     pending: >-
-      the opening date (the PUCT said later in 2026; not open as of 7 December 2026) and the $1.8 billion program size, which comes from secondary sources.
+      the date the application portal opens (not yet announced) and the $1.8 billion program size.
     sources:
       - what: Adopted rule 16 TAC 25.513, Texas Register TRD-202601961 (filed 2026-05-07, effective 2026-05-27, published 2026-05-22), sos.texas.gov
         date: 2026-12-07
@@ -130,16 +130,21 @@ programs:
       HOMES $346,022,980 + HEAR $344,006,590. "Rebates are not currently available"; launch waits on DOE
       approval; APTIM hired April 2026 to design and implement and "will work with local partners,
       community organizations and contractors" (none approved yet). Funds must be spent by 2031-09-30.
-      HEAR: low (<80% AMI) and moderate (80-150% AMI) income only, proposed cap up to $14,000; HOMES: all
-      incomes, single-family and multifamily, proposed cap up to $8,000. No published role for
+      HEAR: low (<80% AMI) and moderate (80-150% AMI) income only, federal maximum $14,000; HOMES: all
+      incomes, single-family and multifamily, federal maximum $8,000 for low- and moderate-income homes;
+      Texas has not published its own amounts. No published role for
       evaluators, local governments or universities, and no measured-savings pathway found.
     verified: partly
     pending: >-
-      the launch date, which waits on DOE approval, and the per-home rebate caps ($14,000 HEAR, $8,000 HOMES), which are still proposed.
+      Texas's rebate amounts, which are not yet published (the federal maximums are $14,000 for HEAR and
+      $8,000 for HOMES in low- and moderate-income homes), and the launch date, which waits on DOE approval.
     sources:
       - what: SECO IRA page (updated 2026-11-30), comptroller.texas.gov/programs/seco/funding/ira/
         date: 2026-12-07
       - what: SECO IRA FAQ (undated), comptroller.texas.gov/programs/seco/funding/ira/faq.php; DOE allocations announcement 2022-11-02
+        date: 2026-12-07
+      - what: Correction that the $14,000 / $8,000 caps are the Inflation Reduction Act's federal maximums, from a colleague's review of search results
+        relay: true
         date: 2026-12-07
 
   - id: tx-utility-ee
@@ -171,7 +176,7 @@ programs:
       utilities and co-ops (Denton, Garland, CoServ) run separate programs outside 25.181.
     verified: partly
     pending: >-
-      the current rule text (read from a mirror last amended 2019-04-04, which may be out of date) and Oncor's 2026 program details (from search snippets; Oncor's site did not load).
+      whether 16 TAC 25.181 has been amended since 2019-04-04, and Oncor's 2026 program details.
     sources:
       - what: 16 TAC 25.181 via the Cornell LII mirror (last amended 2019-04-04; may be out of date)
         date: 2026-12-07
@@ -209,7 +214,7 @@ programs:
       reportedly said EA/REDA would not be funded in 2026 (snippet only).
     verified: partly
     pending: >-
-      whether there will be a FY2027 funding round: no notice found, and a USDA FAQ (2026-03-31) reportedly said none in 2026 (seen in a search snippet only).
+      whether USDA will hold a FY2027 funding round.
     sources:
       - what: USDA final rule with comment, Federal Register 2026-20178 (published 2026-10-01, effective 2026-10-16); rescission FR 2026-07332
         date: 2026-12-07
