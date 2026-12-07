@@ -1,0 +1,28 @@
+# Written before the first commit (standard Part 1, "Git history is permanent").
+
+# secrets and credentials - never committed
+.env
+.env.*
+*_key*
+*token*
+secrets/
+
+# spreadsheets: this tool never needs one, and a user's tracker must never land here by accident
+*.xlsx
+*.xlsm
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# generated output: only the worked example's output is committed (see README)
+output/
+!examples/output/
