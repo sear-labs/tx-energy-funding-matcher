@@ -79,6 +79,35 @@ def test_source_cite_and_url_guards(src, msg):
         program(sources=[src])
 
 
+ACCESS_NOTES = re.compile(
+    r"\bsnippets?\b|\bsearch(?:ed|es)?\b|\bsearch results?\b|\bmirror\b|\btimed out\b|\b403\b|\breportedly\b"
+    r"|\bsecondary sources?\b|\bnot opened\b|\bdid not load\b|\bfound\b|\brelay(?:ed)?\b|\bcolleague",
+    re.IGNORECASE)
+
+
+def _visible_text(page: str) -> str:
+    page = re.sub(r"<style>.*?</style>", " ", page, flags=re.DOTALL)
+    return html.unescape(re.sub(r"<[^>]+>", " ", page))
+
+
+def test_no_access_notes_anywhere_visible_on_the_page():
+    """Every visible cell, not only pending notes and citations: how facts were researched stays in
+    the data and the CSV, never on the page."""
+    visible = _visible_text((ROOT / "examples/output/index.html").read_text(encoding="utf-8"))
+    hits = sorted({m.group(0) for m in ACCESS_NOTES.finditer(visible)})
+    assert not hits, hits
+
+
+def test_no_access_notes_in_any_watchlist_field_the_page_can_show():
+    """The example page shows only some match rows; check every field any page could render."""
+    for p in load_watchlist():
+        fields = [p["name"], p["sponsor"], p.get("constraints") or "", p.get("pending") or ""]
+        fields += [t for t, _ in page_sources(p)]
+        for text in fields:
+            m = ACCESS_NOTES.search(text)
+            assert not m, (p["id"], m and m.group(0), text[:80])
+
+
 def test_known_domain_case_tepri_tier_and_research_exclusion():
     """A Texas university leading a Tarrant County pilot can lead TEPRI (tier 2); research-only cannot."""
     tepri = next(p for p in load_watchlist() if p["id"] == "tepri-eif-2026")
