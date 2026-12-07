@@ -114,8 +114,8 @@ def write_html(path: Path, matches: list[Match], profiles: list[dict], programs:
                today: dt.date) -> None:
     e = html.escape
     by_id = {p["id"]: p for p in programs}
-    parts = [(f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Funding matcher</title>"
-             f"<style>{CSS}</style></head><body><h1>Funding matcher</h1>"
+    parts = [(f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>tx-energy-funding-matcher</title>"
+             f"<style>{CSS}</style></head><body><h1>tx-energy-funding-matcher</h1>"
              f"<p class='note'>Run date {today.isoformat()}. {len(programs)} programs, {len(profiles)} project "
              "profiles. A screening aid: confirm eligibility and dates with the sponsor before acting. "
              "Rows whose facts are not marked verified come from relayed notes, not the sponsor's documents.</p>")]
