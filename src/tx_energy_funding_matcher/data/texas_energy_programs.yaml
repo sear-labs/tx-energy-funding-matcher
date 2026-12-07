@@ -180,6 +180,9 @@ programs:
     sources:
       - what: 16 TAC 25.181 via the Cornell LII mirror (last amended 2019-04-04; may be out of date)
         date: 2026-12-07
+      - what: Justia compilation of 16 TAC 25.181, current through 50 TexReg No. 13 (2025-03-28), showing the 2019-04-04 amendment as the latest; regulations.justia.com/states/texas/title-16/part-2/chapter-25/subchapter-h/division-2/section-25-181 (seen in a search result, not opened)
+        date: 2026-12-07
+        relay: true
       - what: Oncor 2026 Hard-to-Reach SOP manual (2026-01-14) and Commercial SOP kickoff deck (2026-01-15), from search snippets; oncor.com timed out
         date: 2026-12-07
     notes: Nobody "leads" a grant here; participation is as a registered service provider, so matches show as "can partner".
