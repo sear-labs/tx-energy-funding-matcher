@@ -1,0 +1,136 @@
+"""Reports, the command line, the bundled watchlist and the committed example output."""
+from __future__ import annotations
+
+import csv
+import importlib.util
+from pathlib import Path
+
+import pytest
+from helpers import TODAY, profile, program
+
+from tx_energy_funding_matcher import load_watchlist, match_all, program_row, watchlist_path, write_html
+from tx_energy_funding_matcher.cli import main
+from tx_energy_funding_matcher.report import geography_text
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_csv(path):
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+# ---------------------------------------------------------------- the bundled watchlist
+def test_watchlist_ships_with_the_package_and_validates():
+    progs = load_watchlist()
+    assert watchlist_path().exists() and progs
+    for p in progs:
+        assert p["sources"] and all(s["date"] for s in p["sources"]), p["id"]
+
+
+def test_watchlist_holds_facts_only():
+    """Users' plans and private notes belong in their own files, never in the shipped list."""
+    for p in load_watchlist():
+        assert not {"next_action", "owner_chat", "tracker_row", "conflicts"} & set(p), p["id"]
+    text = watchlist_path().read_text(encoding="utf-8")
+    for phrase in ("UTA", "venture", "Advisory Council (2021", "Erick"):  # not "Jones": Jones County is in TEPRI's list
+        assert phrase not in text, phrase
+
+
+def test_known_domain_case_tepri_tier_and_research_exclusion():
+    """A Texas university leading a Tarrant County pilot can lead TEPRI (tier 2); research-only cannot."""
+    tepri = next(p for p in load_watchlist() if p["id"] == "tepri-eif-2026")
+    pilot = profile(applicant_types=["educational_institution"], project_types=["pilot"], counties=["Tarrant"])
+    m = match_all([pilot], [tepri], TODAY)[0]
+    assert m.verdict == "can lead" and m.geography.startswith("tier2")
+    research = profile(project_types=["research"], counties=["Tarrant"])
+    assert match_all([research], [tepri], TODAY)[0].verdict == "ineligible"
+
+
+# ---------------------------------------------------------------- reports
+@pytest.mark.parametrize("geo, text", [
+    ({"scope": "national"}, "national"),
+    ({"scope": "national", "rural_only": True}, "national (rural only)"),
+    ({"scope": "state", "states": ["TX", "OK"]}, "TX, OK"),
+    ({"scope": "counties", "state": "TX", "counties": {"a": ["Ellis", "Hill"], "b": ["Wise"]}},
+     "TX a: Ellis, Hill; b: Wise"),
+])
+def test_geography_text(geo, text):
+    assert geography_text(program(geography=geo)) == text
+
+
+def test_program_row_marks_unknown_lists_and_carries_extra_columns():
+    r = program_row(program(lead_types=None, award_max=100000, my_ref="R-1"), extra=("my_ref", "absent"))
+    assert r["lead_types"] == "not published" and r["project_types"] == "any"
+    assert r["award_max"] == "$100,000" and r["my_ref"] == "R-1" and r["absent"] == ""
+
+
+def test_html_escapes_input_text(tmp_path):
+    prog = program(name="<script>alert(1)</script>")
+    prof = profile(name="A & B")
+    write_html(tmp_path / "i.html", match_all([prof], [prog], TODAY), [prof], [prog], TODAY)
+    page = (tmp_path / "i.html").read_text(encoding="utf-8")
+    assert "<script>" not in page and "&lt;script&gt;" in page and "A &amp; B" in page
+
+
+# ---------------------------------------------------------------- command line
+def test_cli_on_the_example(tmp_path, capsys):
+    assert main(["--profiles", str(ROOT / "examples/profiles.yaml"), "--out", str(tmp_path),
+                 "--today", TODAY.isoformat()]) == 0
+    rows = read_csv(tmp_path / "matches.csv")
+    assert len(rows) == 3 * len(load_watchlist())
+    assert {r["verdict"] for r in rows} <= {"can lead", "can partner", "eligibility unknown", "ineligible", "closed"}
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    for p in load_watchlist():
+        assert p["name"].split(" (")[0] in page, p["id"]
+    assert "city-library-backup: tx-tbpp [can lead]" in capsys.readouterr().out
+
+
+def test_cli_adds_programs_and_extra_columns(tmp_path):
+    extra = tmp_path / "mine.yaml"
+    extra.write_text(
+        "programs:\n  - id: mine\n    name: Mine\n    sponsor: S\n    status: open\n    verified: 'no'\n"
+        "    sources: [{what: notes, date: 2026-12-01, relay: true}]\n    geography: {scope: national}\n"
+        "    lead_types: [nonprofit]\n    partner_types: []\n    project_types: null\n    my_ref: R-9\n",
+        encoding="utf-8")
+    out = tmp_path / "out"
+    assert main(["--profiles", str(ROOT / "examples/profiles.yaml"), "--programs", str(extra), "--out", str(out),
+                 "--today", TODAY.isoformat(), "--extra-columns", "my_ref"]) == 0
+    progs = read_csv(out / "programs.csv")
+    assert progs[-1]["id"] == "mine" and progs[-1]["my_ref"] == "R-9"
+    assert len(progs) == len(load_watchlist()) + 1
+
+    mine = tmp_path / "p.yaml"
+    mine.write_text("profiles:\n  - id: n\n    owner: o\n    name: N\n    applicant_types: [nonprofit]\n"
+                    "    role_wanted: lead\n    project_types: [pilot]\n    state: TX\n    counties: []\n",
+                    encoding="utf-8")
+    only = tmp_path / "only"
+    assert main(["--profiles", str(mine), "--programs", str(extra), "--no-watchlist", "--out", str(only)]) == 0
+    assert [r["id"] for r in read_csv(only / "programs.csv")] == ["mine"]
+
+
+def test_cli_reports_bad_input_without_a_traceback(tmp_path, capsys):
+    bad = tmp_path / "bad.yaml"
+    bad.write_text("profiles:\n  - id: b\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as e:
+        main(["--profiles", str(bad), "--out", str(tmp_path)])
+    assert e.value.code == 2 and "input error: profile b: missing" in capsys.readouterr().err
+
+
+def test_cli_refuses_no_programs_at_all(tmp_path):
+    with pytest.raises(SystemExit) as e:
+        main(["--profiles", str(ROOT / "examples/profiles.yaml"), "--no-watchlist", "--out", str(tmp_path)])
+    assert e.value.code == 2
+
+
+# ---------------------------------------------------------------- the committed example
+def test_committed_example_output_is_current(tmp_path):
+    """examples/output/ must be exactly what scripts/run_all.py produces (line endings aside)."""
+    spec = importlib.util.spec_from_file_location("run_all", ROOT / "scripts/run_all.py")
+    run_all = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(run_all)
+    assert main(run_all.args(tmp_path)) == 0
+    for name in ("matches.csv", "programs.csv", "index.html"):
+        committed = (ROOT / "examples/output" / name).read_text(encoding="utf-8").splitlines()
+        fresh = (tmp_path / name).read_text(encoding="utf-8").splitlines()
+        assert committed == fresh, f"examples/output/{name} is stale: run python scripts/run_all.py"

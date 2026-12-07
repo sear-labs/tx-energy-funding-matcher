@@ -1,0 +1,49 @@
+# Made-up example projects, screened against the bundled Texas watchlist. The organizations are
+# fictional; the counties are real so the geography rules have something to check.
+# Copy this file, replace the entries with your own projects, and run the tool on it.
+#
+#   applicant_types  what kind of organization applies; use the same words the programs use
+#                    (the tool stops with an error if a word appears in no program)
+#   role_wanted      lead | partner | either
+#   project_types    the kinds of work in the project
+#   state, counties  where the work happens (state may be null for work not tied to a place)
+#   ask              planned request in dollars, or null; outside a program's range gives a warning
+#   rural_sites      true / false / omitted (unknown); rural-only programs use it
+#   topics           free words, compared with the programs' topics; no shared topic = not a lead
+
+profiles:
+
+  - id: city-library-backup
+    owner: A city in Ellis County (example)
+    name: Backup power for the public library, used as a cooling center
+    applicant_types: [local_government, critical_facility_owner]
+    role_wanted: lead
+    project_types: [backup_power]
+    state: TX
+    counties: [Ellis]
+    rural_sites: false
+    ask: null
+    topics: [backup_power, resilience, critical_facilities, solar, storage]
+
+  - id: coop-farm-audits
+    owner: A rural electric cooperative (example)
+    name: Energy audits for member farms and small businesses
+    applicant_types: [rural_electric_cooperative]
+    role_wanted: lead
+    project_types: [energy_audit, technical_assistance]
+    state: TX
+    counties: [Haskell, Knox]
+    rural_sites: true
+    ask: 90000
+    topics: [rural, energy_audit, efficiency, technical_assistance]
+
+  - id: nonprofit-weatherization
+    owner: A housing nonprofit in Wichita Falls (example)
+    name: Weatherization and efficiency upgrades in low-income multifamily housing
+    applicant_types: [nonprofit]
+    role_wanted: either
+    project_types: [implementation, energy_audit]
+    state: TX
+    counties: [Wichita]
+    ask: 200000
+    topics: [weatherization, multifamily, lmi, efficiency]

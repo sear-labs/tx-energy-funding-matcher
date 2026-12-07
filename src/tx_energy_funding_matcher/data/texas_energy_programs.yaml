@@ -1,0 +1,213 @@
+# Texas energy funding watchlist: the programs this tool ships with. Hand-curated; no script writes here.
+#
+# Facts only, each with a dated source. Who the tool's users are, and what they plan to do about a
+# program, belongs in their own files, not here. Corrections are welcome: cite the sponsor's document.
+#
+# Field meanings (validated by schema.py; README "Writing a program entry" has the full list):
+#   status         open | rolling | pending (announced, not open) | unknown (window unconfirmed) | closed
+#   deadline       hard due date, or null.  close_date: last day of a rolling window, or null.
+#   lead_types     applicant types that may LEAD.    null = not known yet; [] = none.
+#   partner_types  applicant types that may PARTNER. null = not known yet; [] = none.
+#   project_types  types the program funds. null = not restricted beyond excluded_project_types.
+#   geography      scope: national | state (states: [TX]) | counties ({tier: [county, ...]}, state: TX)
+#   verified       yes | partly | no, against the SPONSOR's own documents. Second-hand facts start at "no".
+#   sources        every entry needs at least one {what, date}; mark second-hand ones relay: true.
+
+programs:
+
+  - id: tepri-eif-2026
+    name: TEPRI Texas Energy Innovation Fund (Google-funded), 2026 cycle
+    sponsor: TEPRI (Texas Energy Poverty Research Institute)
+    url: https://teprienergyinnovationfund.com/
+    status: rolling
+    deadline: null
+    close_date: 2027-03-19
+    award_min: 25000
+    award_max: 250000
+    pool: 2000000
+    lead_types: [nonprofit, local_government, educational_institution, workforce_organization,
+                 public_agency, special_district, tribal_organization]
+    partner_types: [nonprofit, local_government, educational_institution, workforce_organization,
+                    public_agency, special_district, tribal_organization, for_profit, technical_provider]
+    project_types: null
+    excluded_project_types: [feasibility, research, lobbying, debt, endowment, general_operating,
+                             fundraising, regranting, scholarships, cash_assistance]
+    geography:
+      scope: counties
+      state: TX
+      counties:
+        tier1: [Armstrong, Ellis, Haskell, Wilbarger]
+        tier2: [Baylor, Briscoe, Carson, Dallas, Donley, Foard, Gray, Hardeman, Henderson, Hill, Johnson,
+                Jones, Kaufman, King, Knox, Navarro, Potter, Randall, Shackelford, Stonewall, Swisher,
+                Tarrant, Throckmorton, Wichita]
+        tier3: [Callahan, Childress, Clay, Collingsworth, Cottle, Eastland, Erath, Fisher, Hall, Hood,
+                Hutchinson, Jack, Mitchell, Moore, Nolan, Parker, Roberts, Stephens, Taylor, Wheeler, Wise,
+                Young]
+    topics: [rural, multifamily, lmi, energy_innovation, efficiency, workforce, resilience]
+    constraints: >-
+      1-2 page concept, then full proposal by invitation; decisions about every two months. No match
+      required; leverage is scored. Scoring: community and energy impact (incl. measurable outcomes),
+      organizational readiness, geographic alignment, leverage, innovation and replication (no weights).
+      Review: TEPRI, then its Community Advisory Council, then Google final approval.
+      Webinar 2026-12-10, 1-2 pm CT. Contact energyinnovationfund@tepri.org.
+    verified: "yes"
+    sources:
+      - what: TEPRI RFP PDF (Sept 2026), teprienergyinnovationfund.com/wp-content/uploads/2026/09/Energy-Innovation-Fund-Request-For-Proposals-RFP.pdf
+        date: 2026-12-07
+      - what: Fund FAQ (award range; feasibility and research-only exclusions); TEPRI November 2026 newsletter (webinar)
+        date: 2026-12-07
+
+  - id: tx-tbpp
+    name: Texas Backup Power Package Program (TBPP)
+    sponsor: Public Utility Commission of Texas (Texas Energy Fund); 16 TAC 25.513
+    url: https://txenergyfund.texas.gov/TBPP
+    status: pending
+    deadline: null
+    close_date: null
+    award_min: null
+    award_max: null
+    pool: 1800000000
+    lead_types: [critical_facility_owner]
+    partner_types: [technical_provider, educational_institution, nonprofit]
+    project_types: [backup_power]
+    excluded_project_types: [demand_response, market_participation, residential]
+    geography:
+      scope: state
+      states: [TX]
+    topics: [backup_power, resilience, critical_facilities, solar, storage, outage_risk]
+    constraints: >-
+      Applicant: any legal entity authorized in Texas that owns or controls the critical facility
+      ((b)(1)(A)); one facility per application, several applications allowed. Facilities ((b)(1)(C)):
+      hospitals and healthcare, police and fire, water and wastewater, nursing and dialysis, cooling and
+      heating centers and shelters, fuel stations on evacuation routes, groceries in low-access areas,
+      911 communications, plus any facility a political subdivision certifies as critical (e.g. food
+      banks, public schools, libraries, houses of worship). Excluded ((d)(1)): private schools,
+      for-profits not directly serving public health or safety, residences, market participation and
+      demand response. Grant up to $500/kW of deliverable backup capacity ((g)(2)); up to 2.5 MW critical
+      load per facility; loans 1-5 years, up to 100% forgivable over the compliance period. Technology:
+      48 h continuous without refueling, natural gas or propane + PV + battery, priority to on-site gas,
+      behind one meter, islanding, no energy sales. Award criteria ((f)(2)(A)): cost, timeline, benefits
+      (facility type, people served, regional needs, geographic diversity), applicant resources, existing
+      backup, creditworthiness for loans; no weights; no cost share. Rolling, first-come via the TxEF
+      Portal; PUCT anticipated opening later in 2026, not open as of 2026-12-07. Compliance period up to
+      5 years with attestations, outage after-action reports and clawback; no M&V requirement.
+      Third parties may help facilities prepare applications.
+    verified: partly
+    sources:
+      - what: Adopted rule 16 TAC 25.513, Texas Register TRD-202601961 (filed 2026-05-07, effective 2026-05-27, published 2026-05-22), sos.texas.gov
+        date: 2026-12-07
+      - what: txenergyfund.texas.gov/TBPP (no application window shown)
+        date: 2026-12-07
+      - what: $1.8B program size from secondary sources only (Canary Media, UH, NCTCOG slides)
+        date: 2026-12-07
+    notes: >-
+      Rule text verified; status and program size only partly. Vendors do not apply: the PUCT runs a
+      competitive solicitation, keeps an approved vendor list and assigns a vendor after eligibility is
+      approved. Vendor routes are not tracked here.
+
+  - id: tx-homes-hear
+    name: Federal HOMES / HEAR home energy rebates (Texas)
+    sponsor: Texas Comptroller, State Energy Conservation Office (SECO); implementer APTIM Federal Services
+    url: https://comptroller.texas.gov/programs/seco/funding/ira/
+    status: pending
+    deadline: null
+    close_date: null
+    award_min: null
+    award_max: null
+    pool: 690029570
+    lead_types: null
+    partner_types: null
+    project_types: null
+    excluded_project_types: []
+    geography:
+      scope: state
+      states: [TX]
+    topics: [efficiency, electrification, heat_pumps, weatherization, lmi, multifamily, measurement]
+    constraints: >-
+      HOMES $346,022,980 + HEAR $344,006,590. "Rebates are not currently available"; launch waits on DOE
+      approval; APTIM hired April 2026 to design and implement and "will work with local partners,
+      community organizations and contractors" (none approved yet). Funds must be spent by 2031-09-30.
+      HEAR: low (<80% AMI) and moderate (80-150% AMI) income only, proposed cap up to $14,000; HOMES: all
+      incomes, single-family and multifamily, proposed cap up to $8,000. No published role for
+      evaluators, local governments or universities, and no measured-savings pathway found.
+    verified: partly
+    sources:
+      - what: SECO IRA page (updated 2026-11-30), comptroller.texas.gov/programs/seco/funding/ira/
+        date: 2026-12-07
+      - what: SECO IRA FAQ (undated), comptroller.texas.gov/programs/seco/funding/ira/faq.php; DOE allocations announcement 2022-11-02
+        date: 2026-12-07
+
+  - id: tx-utility-ee
+    name: Utility energy-efficiency programs under 16 TAC 25.181 (Oncor Hard-to-Reach / multifamily standard offer)
+    sponsor: Oncor and other Texas TDUs (PUCT rule 16 TAC 25.181)
+    url: null
+    status: rolling
+    deadline: null
+    close_date: null
+    award_min: null
+    award_max: null
+    pool: null
+    lead_types: []
+    partner_types: [nonprofit, local_government, educational_institution, technical_provider]
+    project_types: [implementation, pilot, energy_audit]
+    excluded_project_types: [evaluation, measurement_and_verification]
+    geography:
+      scope: state
+      states: [TX]
+    topics: [efficiency, weatherization, multifamily, lmi, hard_to_reach]
+    constraints: >-
+      Incentives are paid to registered "energy efficiency service providers" (a governmental entity or
+      nonprofit may qualify; not a utility) under standard-offer contracts open to any qualified provider.
+      Hard-to-reach: at or below 200% of federal poverty guidelines, at least 5% of the demand-reduction
+      goal; targeted low-income program at least 10% of the EE budget with whole-house assessments. Oncor
+      2026 Hard-to-Reach SOP manual (2026-01-14) has a multifamily option; 2026 Commercial SOP incentive
+      budget $4,925,481. Utilities file an Energy Efficiency Plan and Report each April 1. EM&V is done by
+      PUCT-selected statewide contractors, so there is no program-level evaluator role. Municipal
+      utilities and co-ops (Denton, Garland, CoServ) run separate programs outside 25.181.
+    verified: partly
+    sources:
+      - what: 16 TAC 25.181 via the Cornell LII mirror (last amended 2019-04-04; may be out of date)
+        date: 2026-12-07
+      - what: Oncor 2026 Hard-to-Reach SOP manual (2026-01-14) and Commercial SOP kickoff deck (2026-01-15), from search snippets; oncor.com timed out
+        date: 2026-12-07
+    notes: Nobody "leads" a grant here; participation is as a registered service provider, so matches show as "can partner".
+
+  - id: usda-reap-eareda
+    name: USDA REAP Energy Audit and Renewable Energy Development Assistance (EA/REDA) grants
+    sponsor: USDA Rural Development (7 CFR 4280 Subpart C)
+    url: https://www.rd.usda.gov/programs-services/energy-programs/rural-energy-america-program-energy-audit-renewable-energy-development-assistance-grants
+    status: pending
+    deadline: null
+    close_date: null
+    award_min: null
+    award_max: 100000
+    pool: null
+    lead_types: [educational_institution, local_government, state_government, tribal_organization,
+                 rural_electric_cooperative, public_power_entity]
+    partner_types: null
+    project_types: [technical_assistance, energy_audit]
+    excluded_project_types: []
+    geography:
+      scope: national
+      rural_only: true
+    topics: [rural, efficiency, renewables, technical_assistance, energy_audit]
+    constraints: >-
+      Final rule with comment effective 2026-10-16 (FR 2026-20178); the FY2025-27 NOFO was rescinded
+      2026-04-15 (FR 2026-07332). Applicants (4280.220(a)(3)): state, tribal and local governments,
+      institutions of higher education, rural electric co-ops, public power entities, instrumentalities;
+      nonprofits not listed. Max $100,000 (4280.222(a)(3)). Work must be in a rural area (outside any town
+      over 50,000 and its adjacent urbanized area) serving agricultural producers or rural small
+      businesses; the applicant need not be rural. Businesses served pay at least 25% of audit costs.
+      Deadline set by an annual notice (4280.233); no FY2027 notice found, and a USDA FAQ (2026-03-31)
+      reportedly said EA/REDA would not be funded in 2026 (snippet only).
+    verified: partly
+    sources:
+      - what: USDA final rule with comment, Federal Register 2026-20178 (published 2026-10-01, effective 2026-10-16); rescission FR 2026-07332
+        date: 2026-12-07
+      - what: USDA FAQ 2026-03-31 on 2026 EA/REDA funding (search snippet only; file returned 403)
+        date: 2026-12-07
+    notes: >-
+      Rules verified; funding schedule only partly. The main REAP grants and loan guarantees go to
+      agricultural producers and rural small businesses (grant at most 25% of cost; $500k renewable,
+      $250k efficiency), so other organizations can only support those applicants; not tracked as a
+      separate program.
