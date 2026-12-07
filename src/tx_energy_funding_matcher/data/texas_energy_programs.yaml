@@ -57,8 +57,12 @@ programs:
     sources:
       - what: TEPRI RFP PDF (Sept 2026), teprienergyinnovationfund.com/wp-content/uploads/2026/09/Energy-Innovation-Fund-Request-For-Proposals-RFP.pdf
         date: 2026-12-07
+        cite: TEPRI, Texas Energy Innovation Fund Request for Proposals, September 2026
+        url: https://teprienergyinnovationfund.com/wp-content/uploads/2026/09/Energy-Innovation-Fund-Request-For-Proposals-RFP.pdf
       - what: Fund FAQ (award range; feasibility and research-only exclusions); TEPRI November 2026 newsletter (webinar)
         date: 2026-12-07
+        cite: TEPRI, Texas Energy Innovation Fund FAQ; TEPRI newsletter, November 2026
+        url: https://teprienergyinnovationfund.com/
 
   - id: tx-tbpp
     name: Texas Backup Power Package Program (TBPP)

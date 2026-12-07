@@ -6,6 +6,7 @@ updates (new programs, corrected facts) are patch releases.
 
 ## 0.1.0 (unreleased)
 
+- MIT licence.
 - First version: program and profile validation, the matching rules (timing, project type,
   geography by nation, state or county tier, lead vs partner), CSV and static HTML reports,
   and the `tx-energy-funding-matcher` command.

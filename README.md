@@ -92,6 +92,10 @@ Fields the tool does not know are kept, so your own columns survive (`--extra-co
 date pinned in `scripts/run_all.py`. Regenerate it with `python scripts/run_all.py`; a test fails
 if it is out of date.
 
+## Licence
+
+MIT (see `LICENSE`). Built by the SEAR Lab at the University of Texas at Arlington.
+
 ## Develop
 
 ```bash

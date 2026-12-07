@@ -26,17 +26,19 @@ sync into his master proposal tracker. **None of that ever comes into this repos
 4. *Devices that edit it:* one (IE-132612).
 
 **Name.** `tx-energy-funding-matcher`, Jones's choice (2026-12-07): Texas energy is who it is built
-for, even though it works for anything. GitHub topics when a remote exists: `texas, energy,
-funding, grants, eligibility`.
+for, even though it works for anything. GitHub topics: `texas, energy, funding, grants, eligibility`.
 
 **History.** Fresh: first commit `.gitignore` on 2026-12-07. The earlier repository of the same
 name (now `funding-pipeline`) has private data in its history; nothing was copied from its git
 history, only its current code and the public watchlist facts, which were stripped of internal
 notes (`tests/test_reports_and_cli.py::test_watchlist_holds_facts_only` guards this).
 
-**Open before going public (Jones's call, none decided):** where the remote lives (personal
-account or the sear-labs org), the licence (sear-labs uses MIT elsewhere; there is no LICENSE file
-yet, so the code is all-rights-reserved until one is added), and when.
+**Decided by Jones, 2026-12-07:** MIT licence (copyright line "Erick C. Jones Jr.", as in the lab's
+public repos), remote on the **sear-labs** org, and TEPRI on the demo.
+The repo was created **private**, like the lab's sibling center tools; making
+it public is still Jones's call (`gh repo edit sear-labs/tx-energy-funding-matcher --visibility
+public --accept-visibility-change-consequences`). Until it is public, the website demo carries no
+"get the code" link.
 
 **Rules specific to this project:**
 - The watchlist holds sponsor facts only, each with a dated source. Plans, owners, next actions,
