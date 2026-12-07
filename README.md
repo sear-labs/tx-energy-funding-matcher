@@ -18,7 +18,7 @@ pip install -e ".[dev]"                     # Python 3.12 or 3.13
 tx-energy-funding-matcher --profiles examples/profiles.yaml --out output/
 ```
 
-Open `output/index.html`. Then copy `examples/profiles.yaml`, replace the example projects with
+Open `output/index.html`: the page uses plain words; the CSVs keep the codes for sorting and filtering. Then copy `examples/profiles.yaml`, replace the example projects with
 your own, and run it on your copy.
 
 | Option | What it does |
@@ -28,6 +28,7 @@ your own, and run it on your copy.
 | `--no-watchlist` | screen only your `--programs` files |
 | `--out DIR` | where to write `matches.csv`, `programs.csv` and `index.html` (required) |
 | `--today YYYY-MM-DD` | screen as of a date, to reproduce an old run |
+| `--title TEXT` | heading of the web page (default "Texas energy funding matcher") |
 | `--extra-columns a,b` | copy fields of your own (an owner, an internal reference) into the CSVs |
 
 From Python: `load_watchlist()`, `load_programs(...)`, `load_profiles(...)`, `match_all(...)`, and
@@ -46,7 +47,8 @@ From Python: `load_watchlist()`, `load_programs(...)`, `load_profiles(...)`, `ma
 | USDA REAP Energy Audit and REDA grants | USDA Rural Development | partly |
 
 Every entry cites dated sources. **verified** is checked against the sponsor's own documents:
-"partly" means some facts (often the opening date or program size) come from secondary sources.
+"partly" means the eligibility rules were checked but some facts (often the opening date or program
+size) are still pending; each such entry says which in `pending`, and the page lists them at the top.
 Corrections are welcome; cite the sponsor's document.
 
 ## How a match is decided
@@ -78,7 +80,8 @@ checks worth knowing:
 
 - An applicant type in a profile that no program uses is refused, so a typo
   (`education_institution`) cannot quietly make a project ineligible everywhere.
-- A program marked `verified: "yes"` must cite at least one source that is not `relay: true`.
+- A program marked `verified: "yes"` must cite at least one source that is not `relay: true`;
+  one marked `partly` must say in `pending` which facts are not yet confirmed.
   Quote `"yes"` and `"no"`: YAML reads them bare as true and false, and the tool says so.
 
 Fields the tool does not know are kept, so your own columns survive (`--extra-columns`).

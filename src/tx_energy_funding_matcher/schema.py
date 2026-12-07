@@ -131,6 +131,10 @@ def validate_program(p: dict) -> dict:
         _date(s["date"], f"{w} source {i} date")
         if s.get("relay") not in (None, True, False):
             raise DataError(f"{w}: source {i} relay must be true, false or omitted")
+    if p.get("pending") is not None and not isinstance(p["pending"], str):
+        raise DataError(f"{w}: pending must be text saying which facts are not yet confirmed")
+    if out["verified"] == "partly" and not (p.get("pending") or "").strip():
+        raise DataError(f"{w}: verified is 'partly', so 'pending' must say which facts are not yet confirmed")
     if out["verified"] == "yes" and all(s.get("relay") for s in sources):
         raise DataError(f"{w}: marked verified but every source is a relay; cite the sponsor's own document")
     return out

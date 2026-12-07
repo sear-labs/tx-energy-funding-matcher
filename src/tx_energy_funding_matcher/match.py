@@ -119,7 +119,8 @@ def match(profile: dict, program: dict, today: dt.date) -> Match:
     m = Match(profile["id"], program["id"], "closed", t, days, geo_label, fit, geo_rank=geo_rank)
 
     if program["verified"] != "yes":
-        m.warnings.append(f"facts {program['verified'] if program['verified'] == 'partly' else 'not'} verified")
+        m.warnings.append("some facts not yet confirmed with the sponsor" if program["verified"] == "partly"
+                          else "facts not confirmed with the sponsor")
     if program.get("conflicts"):
         m.warnings.append("conflict of interest to resolve")
     rural_block = False

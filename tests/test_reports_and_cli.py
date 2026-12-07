@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import importlib.util
+import re
 from pathlib import Path
 
 import pytest
@@ -134,3 +135,62 @@ def test_committed_example_output_is_current(tmp_path):
         committed = (ROOT / "examples/output" / name).read_text(encoding="utf-8").splitlines()
         fresh = (tmp_path / name).read_text(encoding="utf-8").splitlines()
         assert committed == fresh, f"examples/output/{name} is stale: run python scripts/run_all.py"
+
+
+# ---------------------------------------------------------------- plain words on the page
+from tx_energy_funding_matcher.report import DEFAULT_TITLE, geography_plain, plain, plain_text
+
+
+def test_plain_words():
+    assert plain("energy_audit") == "energy audit" and plain("lmi") == "low- and moderate-income"
+    assert plain_text("funds only backup_power, energy_audit") == "funds only backup power, energy audit"
+
+
+@pytest.mark.parametrize("geo, prof_kw, text", [
+    ({"scope": "national"}, {}, "anywhere in the US"),
+    ({"scope": "national", "rural_only": True}, {}, "anywhere in the US (rural sites only)"),
+    ({"scope": "state", "states": ["TX"]}, {}, "anywhere in Texas"),
+    ({"scope": "state", "states": ["TX"]}, {"state": "OK"}, "outside Texas, the only state(s) it covers"),
+    ({"scope": "counties", "counties": {"tier1": ["Ellis"], "tier2": ["Tarrant"], "tier3": ["Wise"]}},
+     {"counties": ["Tarrant"]}, "Tarrant County: the program's tier 2 (2 of 3 groups it lists)"),
+    ({"scope": "counties", "counties": {"all": ["Ellis", "Hill"]}}, {"counties": ["Hill", "Ellis"]},
+     "Ellis, Hill Counties"),
+    ({"scope": "counties", "counties": {"all": ["Ellis"]}}, {"counties": ["Harris"]},
+     "none of the project's counties is covered"),
+    ({"scope": "counties", "counties": {"all": ["Ellis"]}}, {"counties": []},
+     "the project lists no counties, and this program covers named counties only"),
+    ({"scope": "counties", "state": "TX", "counties": {"all": ["Ellis"]}}, {"state": "OH", "counties": ["Ellis"]},
+     "outside Texas, the only state this program covers"),
+])
+def test_geography_plain(geo, prof_kw, text):
+    assert geography_plain(profile(**prof_kw), program(geography=geo)) == text
+
+
+def test_partly_verified_must_say_what_is_pending():
+    from tx_energy_funding_matcher import DataError
+    with pytest.raises(DataError, match="'pending' must say"):
+        program(verified="partly")
+    with pytest.raises(DataError, match="pending must be text"):
+        program(pending=["dates"])
+    assert program(verified="partly", pending="the opening date")["pending"] == "the opening date"
+
+
+def test_example_page_speaks_plain_words():
+    page = (ROOT / "examples/output/index.html").read_text(encoding="utf-8")
+    assert f"<title>{DEFAULT_TITLE}</title>" in page and f"<h1>{DEFAULT_TITLE}</h1>" in page
+    assert "tx-energy-funding-matcher" not in page  # the site never names a repository that is not public
+    visible = re.sub(r"<[^>]+>", " ", page)
+    assert not re.search(r"\b[a-z]+_[a-z_]+\b", visible), re.search(r"\b[a-z]+_[a-z_]+\b", visible)
+    for code in ("tier1 (", "wants to either", "partly verified", ">Fit<", "Next action"):
+        assert code not in page, code
+    for p in load_watchlist():
+        if p["verified"] == "partly":
+            assert p["pending"].split(" (")[0][:30] in page, p["id"]
+
+
+def test_custom_title_and_next_action_column_when_present(tmp_path):
+    prog = program(next_action="call the sponsor")
+    prof = profile()
+    write_html(tmp_path / "i.html", match_all([prof], [prog], TODAY), [prof], [prog], TODAY, title="Our pipeline")
+    page = (tmp_path / "i.html").read_text(encoding="utf-8")
+    assert "<h1>Our pipeline</h1>" in page and "<th>Next action</th>" in page and "call the sponsor" in page

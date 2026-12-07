@@ -9,5 +9,10 @@ updates (new programs, corrected facts) are patch releases.
 - First version: program and profile validation, the matching rules (timing, project type,
   geography by nation, state or county tier, lead vs partner), CSV and static HTML reports,
   and the `tx-energy-funding-matcher` command.
+- The web page speaks plain words: no vocabulary codes, counties and tiers spelled out, state names,
+  a "Topics in common" column, a key to the verdicts and to what "some facts pending" means, and the
+  pending facts listed at the top. Title "Texas energy funding matcher" (`--title` to change it).
+  The CSVs keep the codes.
+- A program marked `verified: partly` must say in `pending` which facts are not yet confirmed.
 - Ships the Texas energy watchlist: TEPRI Energy Innovation Fund, Texas Backup Power Package
   Program, HOMES/HEAR rebates, utility efficiency programs under 16 TAC 25.181, USDA REAP EA/REDA.

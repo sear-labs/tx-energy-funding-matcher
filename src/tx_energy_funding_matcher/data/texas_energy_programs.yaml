@@ -11,6 +11,7 @@
 #   project_types  types the program funds. null = not restricted beyond excluded_project_types.
 #   geography      scope: national | state (states: [TX]) | counties ({tier: [county, ...]}, state: TX)
 #   verified       yes | partly | no, against the SPONSOR's own documents. Second-hand facts start at "no".
+#   pending        required when verified is partly: which facts are not yet confirmed (shown on the page).
 #   sources        every entry needs at least one {what, date}; mark second-hand ones relay: true.
 
 programs:
@@ -93,6 +94,8 @@ programs:
       5 years with attestations, outage after-action reports and clawback; no M&V requirement.
       Third parties may help facilities prepare applications.
     verified: partly
+    pending: >-
+      the opening date (the PUCT said later in 2026; not open as of 7 December 2026) and the $1.8 billion program size, which comes from secondary sources.
     sources:
       - what: Adopted rule 16 TAC 25.513, Texas Register TRD-202601961 (filed 2026-05-07, effective 2026-05-27, published 2026-05-22), sos.texas.gov
         date: 2026-12-07
@@ -131,6 +134,8 @@ programs:
       incomes, single-family and multifamily, proposed cap up to $8,000. No published role for
       evaluators, local governments or universities, and no measured-savings pathway found.
     verified: partly
+    pending: >-
+      the launch date, which waits on DOE approval, and the per-home rebate caps ($14,000 HEAR, $8,000 HOMES), which are still proposed.
     sources:
       - what: SECO IRA page (updated 2026-11-30), comptroller.texas.gov/programs/seco/funding/ira/
         date: 2026-12-07
@@ -165,6 +170,8 @@ programs:
       PUCT-selected statewide contractors, so there is no program-level evaluator role. Municipal
       utilities and co-ops (Denton, Garland, CoServ) run separate programs outside 25.181.
     verified: partly
+    pending: >-
+      the current rule text (read from a mirror last amended 2019-04-04, which may be out of date) and Oncor's 2026 program details (from search snippets; Oncor's site did not load).
     sources:
       - what: 16 TAC 25.181 via the Cornell LII mirror (last amended 2019-04-04; may be out of date)
         date: 2026-12-07
@@ -201,6 +208,8 @@ programs:
       Deadline set by an annual notice (4280.233); no FY2027 notice found, and a USDA FAQ (2026-03-31)
       reportedly said EA/REDA would not be funded in 2026 (snippet only).
     verified: partly
+    pending: >-
+      whether there will be a FY2027 funding round: no notice found, and a USDA FAQ (2026-03-31) reportedly said none in 2026 (seen in a search snippet only).
     sources:
       - what: USDA final rule with comment, Federal Register 2026-20178 (published 2026-10-01, effective 2026-10-16); rescission FR 2026-07332
         date: 2026-12-07

@@ -138,16 +138,17 @@ def test_partner_only_explains_why():
 
 # ---------------------------------------------------------------- warnings and relevance
 def test_warnings_do_not_change_the_verdict():
-    m = match(profile(ask=500000), program(award_min=25000, award_max=250000, verified="partly",
+    m = match(profile(ask=500000), program(award_min=25000, award_max=250000, verified="partly", pending="dates",
                                            conflicts="board seat"), TODAY)
     assert m.verdict == "can lead"
-    assert m.warnings == ["facts partly verified", "conflict of interest to resolve", "ask $500,000 outside award range"]
+    assert m.warnings == ["some facts not yet confirmed with the sponsor", "conflict of interest to resolve",
+                          "ask $500,000 outside award range"]
 
 
 def test_unverified_and_low_ask_warnings():
     m = match(profile(ask=1000), program(verified="no", award_min=25000,
                                          sources=[{"what": "n", "date": "2026-01-01", "relay": True}]), TODAY)
-    assert "facts not verified" in m.warnings and any("outside award range" in w for w in m.warnings)
+    assert "facts not confirmed with the sponsor" in m.warnings and any("outside award range" in w for w in m.warnings)
 
 
 def test_off_topic_programs_are_not_relevant():

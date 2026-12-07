@@ -16,6 +16,7 @@ from pathlib import Path
 
 from tx_energy_funding_matcher.match import match_all
 from tx_energy_funding_matcher.report import (
+    DEFAULT_TITLE,
     MATCH_COLUMNS,
     PROGRAM_COLUMNS,
     match_row,
@@ -28,14 +29,14 @@ from tx_energy_funding_matcher.watchlist import watchlist_path
 
 
 def run(programs: list[dict], profiles: list[dict], out: Path, today: dt.date,
-        extra: tuple[str, ...] = ()) -> list:
+        extra: tuple[str, ...] = (), title: str = DEFAULT_TITLE) -> list:
     """Match every profile against every program and write the three reports. Returns the matches."""
     check_vocabulary(programs, profiles)
     matches = match_all(profiles, programs, today)
     by_id = {p["id"]: p for p in programs}
     write_csv(out / "matches.csv", MATCH_COLUMNS + list(extra), [match_row(m, by_id, extra) for m in matches])
     write_csv(out / "programs.csv", PROGRAM_COLUMNS + list(extra), [program_row(p, extra) for p in programs])
-    write_html(out / "index.html", matches, profiles, programs, today)
+    write_html(out / "index.html", matches, profiles, programs, today, title)
     return matches
 
 
@@ -46,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-watchlist", action="store_true", help="leave out the bundled Texas watchlist")
     ap.add_argument("--out", required=True, help="output folder")
     ap.add_argument("--today", help="ISO date to screen as of (default: today)")
+    ap.add_argument("--title", default=DEFAULT_TITLE, help="heading of the web page")
     ap.add_argument("--extra-columns", default="", help="comma-separated fields of your own to add to the CSVs")
     args = ap.parse_args(argv)
 
@@ -57,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         programs = load_programs(*files)
         profiles = load_profiles(*args.profiles)
-        matches = run(programs, profiles, Path(args.out), today, extra)
+        matches = run(programs, profiles, Path(args.out), today, extra, args.title)
     except DataError as e:
         ap.exit(2, f"tx-energy-funding-matcher: input error: {e}\n")
     print(f"{today}: {len(programs)} programs x {len(profiles)} profiles -> {Path(args.out) / 'index.html'}")
