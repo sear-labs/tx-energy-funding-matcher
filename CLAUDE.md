@@ -47,8 +47,8 @@ texas one public"): https://github.com/sear-labs/tx-energy-funding-matcher. Its 
 - No route that runs through a company (a vendor applying as agent) is tracked in the watchlist.
 - Updating the watchlist: edit the YAML, move `EXAMPLE_DATE` in `scripts/run_all.py`, rerun it,
   add a CHANGELOG line, run the tests.
-- **The live demo** is https://www.erickjonesphd.com/demos/funding-matcher/ (live 2026-12-07, from
-  commit 5527601). It embeds `examples/output/index.html` unedited, checked by sha256 of the LF file.
+- **The live demo** is https://www.erickjonesphd.com/demos/funding-matcher/ (first live 2026-12-07; since
+  2026-12-08 from commit 10c17d0). It embeds `examples/output/index.html` unedited, checked by sha256 of the LF file.
   After any regeneration that changes the page, send the "Website erickjonesphd.com" chat the commit
   and `git show HEAD:examples/output/index.html | sha256sum` (the LF hash, not the CRLF working copy).
   The website chat updates the site; nothing outward without Jones's own word.
