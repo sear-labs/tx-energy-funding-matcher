@@ -7,6 +7,10 @@ updates (new programs, corrected facts) are patch releases.
 ## 0.1.0 (unreleased)
 
 - MIT licence.
+- Watchlist checked against issuers' own sources (2026-12-08): utility energy-efficiency entry
+  confirmed against the current 16 TAC 25.181 (effective 2026-01-01) and Oncor's 2026 manuals, with
+  the new hard-to-reach definition; TBPP link fixed (www.txenergyfund.texas.gov); HOMES/HEAR amounts
+  in SECO's own words; REAP cites USDA's program page.
 - First version: program and profile validation, the matching rules (timing, project type,
   geography by nation, state or county tier, lead vs partner), CSV and static HTML reports,
   and the `tx-energy-funding-matcher` command.

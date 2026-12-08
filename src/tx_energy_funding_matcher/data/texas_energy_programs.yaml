@@ -67,7 +67,7 @@ programs:
   - id: tx-tbpp
     name: Texas Backup Power Package Program (TBPP)
     sponsor: Public Utility Commission of Texas (Texas Energy Fund); 16 TAC 25.513
-    url: https://txenergyfund.texas.gov/TBPP
+    url: https://www.txenergyfund.texas.gov/TBPP
     status: pending
     deadline: null
     close_date: null
@@ -96,7 +96,7 @@ programs:
       behind one meter, islanding, no energy sales. Award criteria ((f)(2)(A)): cost, timeline, benefits
       (facility type, people served, regional needs, geographic diversity), applicant resources, existing
       backup, creditworthiness for loans; no weights; no cost share. Rolling, first-come via the TxEF
-      Portal; PUCT anticipated opening later in 2026, not open as of 2026-12-07. Compliance period up to
+      Portal; no opening date announced as of 2026-12-08. Compliance period up to
       5 years with attestations, outage after-action reports and clawback; no M&V requirement.
       Third parties may help facilities prepare applications.
     verified: partly
@@ -109,7 +109,12 @@ programs:
       - what: txenergyfund.texas.gov/TBPP (no application window shown)
         date: 2026-12-07
         cite: Public Utility Commission of Texas, Texas Energy Fund, Texas Backup Power Package Program page
-        url: https://txenergyfund.texas.gov/TBPP
+        url: https://www.txenergyfund.texas.gov/TBPP
+      - what: PUCT Texas Energy Fund page (last updated 2026-12-08); key dates list the rule adoption (2026-05-07) and a
+          vendor-procurement workshop (2026-07-20, Project 59939), no application opening date and no program total
+        date: 2026-12-08
+        cite: Public Utility Commission of Texas, Texas Energy Fund page, last updated 2026-12-08
+        url: https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/
       - what: $1.8B program size from secondary sources only (Canary Media, UH, NCTCOG slides)
         date: 2026-12-07
         relay: true
@@ -140,14 +145,14 @@ programs:
       HOMES $346,022,980 + HEAR $344,006,590. "Rebates are not currently available"; launch waits on DOE
       approval; APTIM hired April 2026 to design and implement and "will work with local partners,
       community organizations and contractors" (none approved yet). Funds must be spent by 2031-09-30.
-      HEAR: low (<80% AMI) and moderate (80-150% AMI) income only, federal maximum $14,000; HOMES: all
-      incomes, single-family and multifamily, federal maximum $8,000 for low- and moderate-income homes;
-      Texas has not published its own amounts. No published role for
+      HEAR: low (<80% AMI) and moderate (80-150% AMI) income only, up to $14,000 per household; HOMES: all
+      incomes, single-family and multifamily, up to $8,000 based on household income and expected energy
+      savings. Texas's recommended rebate levels are under DOE review. No published role for
       evaluators, local governments or universities, and no published measured-savings pathway.
     verified: partly
     pending: >-
-      Texas's rebate amounts, which are not yet published (the federal maximums are $14,000 for HEAR and
-      $8,000 for HOMES in low- and moderate-income homes), and the launch date, which waits on DOE approval.
+      Texas's final rebate levels, which are under DOE review, and the launch date, which waits on DOE
+      approval of the final program design.
     sources:
       - what: SECO IRA page (updated 2026-11-30), comptroller.texas.gov/programs/seco/funding/ira/
         date: 2026-12-07
@@ -157,14 +162,16 @@ programs:
         date: 2026-12-07
         cite: Texas Comptroller, State Energy Conservation Office, home energy rebates FAQ (undated); U.S. Department of Energy, state allocations announcement, 2022-11-02
         url: https://comptroller.texas.gov/programs/seco/funding/ira/faq.php
-      - what: Correction that the $14,000 / $8,000 caps are the Inflation Reduction Act's federal maximums, from a colleague's review of search results
-        relay: true
-        date: 2026-12-07
+      - what: SECO IRA page and FAQ re-read 2026-12-08 (page updated 2026-11-30); rebates not available; launch date
+          set after DOE approval; recommended HOMES levels under DOE review; HOMES up to $8,000, HEAR up to $14,000
+        date: 2026-12-08
+        cite: Texas Comptroller, State Energy Conservation Office, home energy rebates page (updated 2026-11-30) and FAQ
+        url: https://comptroller.texas.gov/programs/seco/funding/ira/faq.php
 
   - id: tx-utility-ee
     name: Utility energy-efficiency programs under 16 TAC 25.181 (Oncor Hard-to-Reach / multifamily standard offer)
     sponsor: Oncor and other Texas TDUs (PUCT rule 16 TAC 25.181)
-    url: null
+    url: https://www.oncor.com/content/oncorwww/us/en/home/partners/eepm-home.html
     status: rolling
     deadline: null
     close_date: null
@@ -180,27 +187,37 @@ programs:
       states: [TX]
     topics: [efficiency, weatherization, multifamily, lmi, hard_to_reach]
     constraints: >-
-      Incentives are paid to registered "energy efficiency service providers" (a governmental entity or
-      nonprofit may qualify; not a utility) under standard-offer contracts open to any qualified provider.
-      Hard-to-reach: at or below 200% of federal poverty guidelines, at least 5% of the demand-reduction
-      goal; targeted low-income program at least 10% of the EE budget with whole-house assessments. Oncor
-      2026 Hard-to-Reach SOP manual (2026-01-14) has a multifamily option; 2026 Commercial SOP incentive
-      budget $4,925,481. Utilities file an Energy Efficiency Plan and Report each April 1. EM&V is done by
-      PUCT-selected statewide contractors, so there is no program-level evaluator role. Municipal
-      utilities and co-ops (Denton, Garland, CoServ) run separate programs outside 25.181.
-    verified: partly
-    pending: >-
-      whether 16 TAC 25.181 has been amended since 2019-04-04, and Oncor's 2026 program details.
+      Rule as amended effective 2026-01-01. Incentives are paid to registered "energy efficiency service
+      providers" (a governmental entity or nonprofit may qualify; not a utility) under standard-offer
+      contracts open to any qualified provider ((c)(10), (h)). Hard-to-reach customers ((c)(18)): in a
+      county, city or unincorporated area with fewer than 2,000 housing units or 5,000 people or fewer;
+      customers a utility could not serve for lack of contractors (commercial: peak load under 50 kW); or
+      low-income (at or below 80% of area median income or 200% of federal poverty guidelines, enrolled in
+      a listed assistance program, or in a HUD-designated low-income tract). Hard-to-reach programs must
+      deliver at least 5% of each utility's demand-reduction goal ((e)(3)(F)). Each transmission and
+      distribution utility runs a targeted low-income program of at least 10% of its EE budget, with
+      whole-house assessments ((p)). Utilities may set aside funding for municipalities and other
+      governmental entities ((g)(3)). Oncor 2026 Hard-to-Reach SOP manual (2026-01-14) has a multifamily
+      option; 2026 Commercial SOP incentive budget $4,925,481, each provider capped at 20% of it. Utilities
+      file an Energy Efficiency Plan and Report each April 1. EM&V is done by the PUCT's EM&V contractor
+      ((o)(3)), so there is no program-level evaluator role. Municipal utilities and co-ops (Denton,
+      Garland, CoServ) run separate programs outside 25.181.
+    verified: "yes"
     sources:
-      - what: 16 TAC 25.181 via the Cornell LII mirror (last amended 2019-04-04; may be out of date)
-        date: 2026-12-07
-        cite: 16 TAC 25.181 (Texas Administrative Code), as amended 2019-04-04
-      - what: Justia compilation of 16 TAC 25.181, current through 50 TexReg No. 13 (2025-03-28), showing the 2019-04-04 amendment as the latest; regulations.justia.com/states/texas/title-16/part-2/chapter-25/subchapter-h/division-2/section-25-181 (seen in a search result, not opened)
-        date: 2026-12-07
-        relay: true
-      - what: Oncor 2026 Hard-to-Reach SOP manual (2026-01-14) and Commercial SOP kickoff deck (2026-01-15), from search snippets; oncor.com timed out
-        date: 2026-12-07
-        relay: true
+      - what: PUCT rule PDF, 16 TAC 25.181 effective 2026-01-01 (Project 57743), read in full, sections (c)(10), (c)(18), (c)(25),
+          (e)(3)(F), (g)(3), (h), (l), (o)(3), (p)
+        date: 2026-12-08
+        cite: Public Utility Commission of Texas, 16 TAC 25.181 (Texas Administrative Code), effective 2026-01-01, Project No. 57743
+        url: https://www.puc.texas.gov/agency/rulesnlaws/subrules/electric/25.181/25.181.pdf
+      - what: Oncor 2026 Hard-to-Reach SOP manual (dated 2026-01-14), contents list section 4.3 Multifamily Option
+        date: 2026-12-08
+        cite: Oncor, Hard to Reach Standard Offer Program 2026 Program Manual, 2026-01-14
+        url: https://www.oncor.com/content/dam/oncorwww/eepm/documents/residential-resources/2026/2026%20HTR%20SOP%20Program%20Manual.pdf.coredownload.pdf
+      - what: Oncor 2026 Commercial kickoff presentation (2026-01-15), Commercial Budget slide, Commercial SOP 2026
+          incentive budget $4,925,481; incentives limited to 20% of the budget per provider
+        date: 2026-12-08
+        cite: Oncor, 2026 Commercial Program kickoff presentation, 2026-01-15
+        url: https://www.oncor.com/content/dam/oncorwww/eepm/documents/commercial-resources/2026/2026_COMM_KICKOFF_01_15_2026_FINAL.pdf.coredownload.pdf
     notes: Nobody "leads" a grant here; participation is as a registered service provider, so matches show as "can partner".
 
   - id: usda-reap-eareda
@@ -229,8 +246,9 @@ programs:
       nonprofits not listed. Max $100,000 (4280.222(a)(3)). Work must be in a rural area (outside any town
       over 50,000 and its adjacent urbanized area) serving agricultural producers or rural small
       businesses; the applicant need not be rural. Businesses served pay at least 25% of audit costs.
-      Deadline set by an annual notice (4280.233). Whether a FY2027 notice will be issued, and whether
-      EA/REDA is funded in 2026-27, is not yet confirmed.
+      Deadline set by an annual notice (4280.233); USDA's program page shows the application window as
+      closed (2026-12-08). Whether a FY2027 notice will be issued, and whether EA/REDA is funded in
+      2026-27, is not yet confirmed.
     verified: partly
     pending: >-
       whether USDA will hold a FY2027 funding round.
@@ -238,6 +256,14 @@ programs:
       - what: USDA final rule with comment, Federal Register 2026-20178 (published 2026-10-01, effective 2026-10-16); rescission FR 2026-07332
         date: 2026-12-07
         cite: USDA Rural Development, final rule with comment, Federal Register 2026-20178, published 2026-10-01, effective 2026-10-16; rescission notice, Federal Register 2026-07332
+      - what: USDA REAP EA/REDA program page, application window CLOSED; eligible applicants and $100,000 maximum as above
+        date: 2026-12-08
+        cite: USDA Rural Development, REAP Energy Audit and Renewable Energy Development Assistance Grants page
+        url: https://www.rd.usda.gov/programs-services/energy-programs/rural-energy-america-program-energy-audit-renewable-energy-development-assistance-grants
+      - what: Federal Register, REAP documents through 2026-12-08, no FY2027 EA/REDA notice; newest REAP document
+          2026-12-04 (OMB information collection)
+        date: 2026-12-08
+        cite: Federal Register, Rural Energy for America Program documents through 2026-12-08
       - what: USDA FAQ 2026-03-31 on 2026 EA/REDA funding (search snippet only; file returned 403)
         date: 2026-12-07
         relay: true

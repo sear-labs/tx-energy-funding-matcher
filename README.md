@@ -36,14 +36,14 @@ From Python: `load_watchlist()`, `load_programs(...)`, `load_profiles(...)`, `ma
 
 ## The watchlist
 
-`src/tx_energy_funding_matcher/data/texas_energy_programs.yaml`, as of 2026-12-07:
+`src/tx_energy_funding_matcher/data/texas_energy_programs.yaml`, as of 2026-12-08:
 
 | Program | Sponsor | Verified |
 |---|---|---|
 | Texas Energy Innovation Fund, 2026 cycle | TEPRI | yes |
 | Texas Backup Power Package Program (TBPP) | PUCT, Texas Energy Fund | partly |
 | HOMES / HEAR home energy rebates | Texas Comptroller (SECO) | partly |
-| Utility energy-efficiency programs (16 TAC 25.181) | Oncor and other TDUs | partly |
+| Utility energy-efficiency programs (16 TAC 25.181) | Oncor and other TDUs | yes |
 | USDA REAP Energy Audit and REDA grants | USDA Rural Development | partly |
 
 Every entry cites dated sources. **verified** is checked against the sponsor's own documents:

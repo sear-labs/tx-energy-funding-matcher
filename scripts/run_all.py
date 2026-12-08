@@ -14,7 +14,7 @@ from pathlib import Path
 from tx_energy_funding_matcher.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLE_DATE = "2026-12-07"
+EXAMPLE_DATE = "2026-12-08"
 
 
 def args(out: Path) -> list[str]:
