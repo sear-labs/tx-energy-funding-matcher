@@ -12,7 +12,14 @@ from helpers import TODAY, profile, program
 
 from tx_energy_funding_matcher import load_watchlist, match_all, program_row, watchlist_path, write_html
 from tx_energy_funding_matcher.cli import main
-from tx_energy_funding_matcher.report import geography_text, page_sources
+from tx_energy_funding_matcher.report import (
+    DEFAULT_TITLE,
+    geography_plain,
+    geography_text,
+    page_sources,
+    plain,
+    plain_text,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -208,7 +215,6 @@ def test_committed_example_output_is_current(tmp_path):
 
 
 # ---------------------------------------------------------------- plain words on the page
-from tx_energy_funding_matcher.report import DEFAULT_TITLE, geography_plain, plain, plain_text
 
 
 def test_plain_words():
