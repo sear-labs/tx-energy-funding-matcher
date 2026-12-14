@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import html
 import importlib.util
 import re
@@ -12,7 +13,14 @@ from helpers import TODAY, profile, program
 
 from tx_energy_funding_matcher import load_watchlist, match_all, program_row, watchlist_path, write_html
 from tx_energy_funding_matcher.cli import main
-from tx_energy_funding_matcher.report import geography_text, page_sources
+from tx_energy_funding_matcher.report import (
+    DEFAULT_TITLE,
+    geography_plain,
+    geography_text,
+    page_sources,
+    plain,
+    plain_text,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,8 +43,20 @@ def test_watchlist_holds_facts_only():
     for p in load_watchlist():
         assert not {"next_action", "owner_chat", "tracker_row", "conflicts"} & set(p), p["id"]
     text = watchlist_path().read_text(encoding="utf-8")
-    for phrase in ("UTA", "venture", "Advisory Council (2021", "Erick"):  # not "Jones": Jones County is in TEPRI's list
-        assert phrase not in text, phrase
+    # Internal phrases, kept as (length, sha256 prefix) so the public test does not spell them out.
+    for n, digest in ((3, "8fb9737adc49e515"), (7, "352c00e4c6860a34"), (22, "5e56139857063a12"), (5, "84d28ab6103f8b6a")):
+        hits = [i for i in range(len(text) - n + 1)
+                if hashlib.sha256(text[i:i + n].encode()).hexdigest()[:16] == digest]
+        assert not hits, (n, digest, text[hits[0]:hits[0] + n] if hits else "")
+
+
+def test_every_source_describes_the_document_not_how_it_was_reached():
+    """Relayed sources are off the page but public in the CSV and the YAML."""
+    for p in load_watchlist():
+        for s in p["sources"]:
+            low = " ".join(str(s.get(k) or "") for k in ("what", "cite")).lower()
+            for word in ("snippet", "returned 403", "secondary source", "mirror", "timed out", "not opened"):
+                assert word not in low, (p["id"], word)
 
 
 def test_pending_notes_state_what_is_pending_not_how_it_was_researched():
@@ -208,7 +228,6 @@ def test_committed_example_output_is_current(tmp_path):
 
 
 # ---------------------------------------------------------------- plain words on the page
-from tx_energy_funding_matcher.report import DEFAULT_TITLE, geography_plain, plain, plain_text
 
 
 def test_plain_words():

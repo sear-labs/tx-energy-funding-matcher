@@ -115,7 +115,7 @@ programs:
         date: 2026-12-08
         cite: Public Utility Commission of Texas, Texas Energy Fund page, last updated 2026-12-08
         url: https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/
-      - what: $1.8B program size from secondary sources only (Canary Media, UH, NCTCOG slides)
+      - what: $1.8B program size as stated by Canary Media, the University of Houston and NCTCOG presentation slides
         date: 2026-12-07
         relay: true
     notes: >-
@@ -264,7 +264,7 @@ programs:
           2026-12-04 (OMB information collection)
         date: 2026-12-08
         cite: Federal Register, Rural Energy for America Program documents through 2026-12-08
-      - what: USDA FAQ 2026-03-31 on 2026 EA/REDA funding (search snippet only; file returned 403)
+      - what: USDA FAQ dated 2026-03-31 on 2026 EA/REDA funding; contents not confirmed
         date: 2026-12-07
         relay: true
     notes: >-

@@ -7,6 +7,8 @@ updates (new programs, corrected facts) are patch releases.
 ## 0.1.0 (unreleased)
 
 - MIT licence.
+- Every source, relayed ones included, describes the document rather than how it was reached; a test
+  now checks this across the whole watchlist (2026-12-13).
 - Watchlist checked against issuers' own sources (2026-12-08): utility energy-efficiency entry
   confirmed against the current 16 TAC 25.181 (effective 2026-01-01) and Oncor's 2026 manuals, with
   the new hard-to-reach definition; TBPP link fixed (www.txenergyfund.texas.gov); HOMES/HEAR amounts
